@@ -3,9 +3,13 @@ import { GoogleGenAI } from "@google/genai";
 export async function suggestCaption(imageBase64: string, prompt?: string): Promise<string> {
   const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
   
+  // Extract mime type from the data URL, e.g., "data:image/png;base64,..."
+  // Fallback to 'image/jpeg' if extraction fails.
+  const mimeType = imageBase64.substring(5, imageBase64.indexOf(';')) || 'image/jpeg';
+  
   const imagePart = {
     inlineData: {
-      mimeType: 'image/jpeg',
+      mimeType: mimeType,
       data: imageBase64.split(',')[1],
     },
   };
